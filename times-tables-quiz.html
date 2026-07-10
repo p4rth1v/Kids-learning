@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Times Tables</title>
+
+<!-- Makes it launch full-screen, no Safari bar, like a real app -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Times Tables">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2193b0">
+
+<!-- App icon shown on the home screen -->
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #6dd5ed, #2193b0);
+    overflow-y: auto;
+  }
+  #app {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    padding: 30px;
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+    margin: 10px 0;
+  }
+  h1 { color: #2193b0; margin: 0 0 10px; font-size: 2em; }
+  p.sub { color: #555; font-size: 1.1em; margin-top: 0; }
+  .big-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 18px 40px;
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #fff;
+    background: #2193b0;
+    border: none;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #16697a;
+    transition: transform 0.05s;
+  }
+  .big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #16697a; }
+  .small-link {
+    margin-top: 18px;
+    color: #7a7a7a;
+    font-size: 0.95em;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .range-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+  .chip {
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: #eaf6f9;
+    border: 3px solid transparent;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #2193b0;
+    cursor: pointer;
+  }
+  .chip.selected { border-color: #2193b0; background: #d3edf3; }
+
+  /* Quiz screen */
+  #quizScreen { display: none; width: 100%; max-width: 520px; }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.3em;
+    margin-bottom: 14px;
+    padding: 0 6px;
+  }
+  #timer.warn { color: #ffe08a; }
+  #timer.danger { color: #ff8a8a; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.15);} }
+
+  .question-card {
+    background: #fff;
+    border-radius: 28px;
+    padding: 26px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  }
+  #question {
+    font-size: 2.6em;
+    font-weight: bold;
+    color: #16697a;
+    margin: 10px 0 6px;
+  }
+  #answerDisplay {
+    font-size: 2.4em;
+    font-weight: bold;
+    min-height: 1.3em;
+    background: #f2f9fb;
+    border-radius: 14px;
+    margin: 14px 0;
+    padding: 8px;
+    color: #333;
+    letter-spacing: 4px;
+  }
+  #answerDisplay.correct { background: #d4f5d4; color: #218c21; }
+  #answerDisplay.wrong { background: #fbdada; color: #c0392b; }
+
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .key {
+    padding: 18px 0;
+    font-size: 1.6em;
+    font-weight: bold;
+    background: #eaf6f9;
+    border-radius: 14px;
+    color: #2193b0;
+    cursor: pointer;
+  }
+  .key:active { background: #cdeaf1; }
+  .key.enter { background: #2193b0; color: #fff; }
+  .key.enter:active { background: #16697a; }
+  .key.clear { background: #ffe3e3; color: #c0392b; }
+
+  .emoji { font-size: 2.4em; }
+
+  /* Parent PIN screen */
+  #pinScreen { display: none; }
+  .pin-dots { display: flex; justify-content: center; gap: 14px; margin: 20px 0; }
+  .pin-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #eaf6f9; border: 2px solid #2193b0;
+  }
+  .pin-dot.filled { background: #2193b0; }
+  .pin-error { color: #c0392b; font-weight: bold; min-height: 1.4em; }
+
+  /* Parent dashboard */
+  #dashboardScreen { display: none; width: 100%; max-width: 560px; }
+  .dash-header { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 10px; }
+  .dash-header h2 { margin: 0; }
+  .close-x { font-size: 1.6em; cursor: pointer; color: #fff; font-weight: bold; }
+  .quiz-entry {
+    background: #fff;
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    text-align: left;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  }
+  .quiz-entry-top { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .quiz-entry-date { color: #666; font-size: 0.9em; }
+  .quiz-entry-score { font-weight: bold; font-size: 1.2em; color: #2193b0; }
+  .quiz-entry-acc { font-size: 0.95em; color: #218c21; font-weight: bold; }
+  .quiz-entry-detail { display: none; margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px; }
+  .missed-item {
+    display: flex; justify-content: space-between;
+    background: #fbeeee; border-radius: 10px;
+    padding: 6px 12px; margin-bottom: 5px; font-size: 0.95em;
+  }
+  .missed-item span.correctAns { color: #218c21; font-weight: bold; }
+  .no-results { color: #fff; text-align: center; margin-top: 30px; font-size: 1.1em; }
+  .clear-btn {
+    margin-top: 6px;
+    background: #ffe3e3;
+    color: #c0392b;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- START SCREEN -->
+  <div class="card" id="startScreen">
+    <h1>🧮 Times Tables Quiz</h1>
+    <p class="sub">Who's playing?</p>
+    <div class="range-row" id="studentRow"></div>
+    <p class="sub">Pick your tables, then beat the clock!</p>
+    <div class="range-row" id="rangeRow"></div>
+    <p class="sub" style="margin-top:20px;">60 seconds on the clock. Ready?</p>
+    <button class="big-btn" id="startBtn">Start Quiz ▶</button>
+    <div class="small-link" id="parentLink">Parent Dashboard 🔒</div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen">
+    <div class="topbar">
+      <div>⏱ <span id="timer">2:00</span></div>
+      <div id="liveCount">✅ <span id="correctCount">0</span> &nbsp; ❌ <span id="wrongCount">0</span></div>
+    </div>
+    <div class="question-card">
+      <div id="question">11 × 7 = ?</div>
+      <div id="answerDisplay">&nbsp;</div>
+      <div class="keypad" id="keypad"></div>
+    </div>
+  </div>
+
+  <!-- CHILD DONE SCREEN (no score shown) -->
+  <div class="card" id="doneScreen">
+    <div class="emoji">🎉</div>
+    <h1>All Done!</h1>
+    <p class="sub">Great effort! Your results have been saved.<br>Ask a parent to check how you did.</p>
+    <button class="big-btn" id="doneBtn">Back to Start</button>
+  </div>
+
+  <!-- PARENT PIN SCREEN -->
+  <div class="card" id="pinScreen">
+    <h1>🔒 Parent Access</h1>
+    <p class="sub">Enter the 4-digit PIN</p>
+    <div class="pin-dots" id="pinDots"></div>
+    <p class="pin-error" id="pinError">&nbsp;</p>
+    <div class="keypad" id="pinKeypad" style="max-width:320px; margin:0 auto;"></div>
+    <p class="pin-error" id="lockoutMsg" style="color:#c0392b;">&nbsp;</p>
+    <div class="small-link" id="pinCancel" style="margin-top:20px;">Cancel</div>
+  </div>
+
+  <!-- PARENT DASHBOARD -->
+  <div id="dashboardScreen">
+    <div class="dash-header">
+      <h2>📊 Quiz Results</h2>
+      <div class="close-x" id="dashClose">✕</div>
+    </div>
+    <div class="range-row" id="filterRow" style="margin:0 0 16px;"></div>
+    <div id="dashList"></div>
+    <div style="text-align:center;">
+      <button class="clear-btn" id="clearBtn">Clear All History</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const QUIZ_SECONDS = 60;
+  const STORAGE_KEY = "ttq_results_v1";
+  const SECURITY_KEY = "ttq_security_v1";
+
+  // PIN is never stored as plain text — only its salted SHA-256 hash lives here.
+  const PIN_SALT = "ttq-salt-v1";
+  const PIN_HASH = "18e8b1764a0b46a25f46a8102ab6070046fca3fd6252598693d05a6cd1f4a244";
+  const MAX_ATTEMPTS = 5;
+  const BASE_LOCKOUT_SECONDS = 30;
+
+  let selectedMin = 11, selectedMax = 20;
+  let selectedStudent = "Soham";
+  let timeLeft = QUIZ_SECONDS;
+  let timerInterval = null;
+  let current = { a: 0, b: 0, answer: 0 };
+  let typed = "";
+  let correctCount = 0, wrongCount = 0;
+  let missed = [];
+  let questionLog = [];
+  let questionStartTime = 0;
+  let locked = false;
+  let enteredPin = "";
+
+  const startScreen = document.getElementById('startScreen');
+  const quizScreen = document.getElementById('quizScreen');
+  const doneScreen = document.getElementById('doneScreen');
+  const pinScreen = document.getElementById('pinScreen');
+  const dashboardScreen = document.getElementById('dashboardScreen');
+  const rangeRow = document.getElementById('rangeRow');
+  const studentRow = document.getElementById('studentRow');
+
+  // ---------- Student chips ----------
+  const students = ["Soham", "Dhyani"];
+  students.forEach((name, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'chip' + (i === 0 ? ' selected' : '');
+    chip.textContent = name;
+    chip.onclick = () => {
+      studentRow.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      selectedStudent = name;
+    };
+    studentRow.appendChild(chip);
+  });
+  const timerEl = document.getElementById('timer');
+  const questionEl = document.getElementById('question');
+  const answerDisplay = document.getElementById('answerDisplay');
+  const correctCountEl = document.getElementById('correctCount');
+  const wrongCountEl = document.getElementById('wrongCount');
+  const keypad = document.getElementById('keypad');
+  const pinDots = document.getElementById('pinDots');
+  const pinError = document.getElementById('pinError');
+  const pinKeypad = document.getElementById('pinKeypad');
+
+  function showOnly(el){
+    [startScreen, quizScreen, doneScreen, pinScreen, dashboardScreen].forEach(s => s.style.display = 'none');
+    el.style.display = 'block';
+  }
+
+  // ---------- Range chips ----------
+  const ranges = [
+    {label:"11-20 (all)", min:11, max:20},
+    {label:"11-15", min:11, max:15},
+    {label:"16-20", min:16, max:20},
+    {label:"11-12", min:11, max:12},
+    {label:"13-14", min:13, max:14},
+    {label:"15-16", min:15, max:16},
+    {label:"17-18", min:17, max:18},
+    {label:"19-20", min:19, max:20},
+  ];
+  ranges.forEach((r, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'chip' + (i === 0 ? ' selected' : '');
+    chip.textContent = r.label;
+    chip.onclick = () => {
+      rangeRow.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      selectedMin = r.min; selectedMax = r.max;
+    };
+    rangeRow.appendChild(chip);
+  });
+
+  // ---------- Quiz keypad ----------
+  const keys = ['1','2','3','4','5','6','7','8','9','clear','0','enter'];
+  keys.forEach(k => {
+    const div = document.createElement('div');
+    if (k === 'clear') {
+      div.className = 'key clear';
+      div.textContent = '⌫';
+      div.onclick = () => { if(!locked){ typed = typed.slice(0,-1); updateDisplay(); } };
+    } else if (k === 'enter') {
+      div.className = 'key enter';
+      div.textContent = '✓';
+      div.onclick = submitAnswer;
+    } else {
+      div.className = 'key';
+      div.textContent = k;
+      div.onclick = () => { if(!locked && typed.length < 3){ typed += k; updateDisplay(); } };
+    }
+    keypad.appendChild(div);
+  });
+
+  function updateDisplay(){
+    answerDisplay.textContent = typed.length ? typed : '\u00A0';
+    answerDisplay.className = '';
+  }
+
+  function newQuestion(){
+    const a = Math.floor(Math.random() * (selectedMax - selectedMin + 1)) + selectedMin;
+    const b = Math.floor(Math.random() * 12) + 1;
+    current = { a, b, answer: a * b };
+    typed = "";
+    updateDisplay();
+    questionEl.textContent = `${a} × ${b} = ?`;
+    questionStartTime = Date.now();
+  }
+
+  function submitAnswer(){
+    if (locked || typed === "") return;
+    const given = parseInt(typed, 10);
+    const isCorrect = given === current.answer;
+    const secondsTaken = Math.round((Date.now() - questionStartTime) / 1000);
+    locked = true;
+    if (isCorrect) {
+      correctCount++;
+      correctCountEl.textContent = correctCount;
+      answerDisplay.className = 'correct';
+    } else {
+      wrongCount++;
+      wrongCountEl.textContent = wrongCount;
+      answerDisplay.className = 'wrong';
+      answerDisplay.textContent = `${typed} (Answer: ${current.answer})`;
+      missed.push({ q: `${current.a} × ${current.b}`, given: typed, correct: current.answer, seconds: secondsTaken });
+    }
+    questionLog.push({
+      q: `${current.a} × ${current.b}`,
+      given: typed,
+      correct: current.answer,
+      isCorrect: isCorrect,
+      seconds: secondsTaken
+    });
+    setTimeout(() => {
+      locked = false;
+      if (timeLeft > 0) newQuestion();
+    }, isCorrect ? 450 : 1100);
+  }
+
+  function formatTime(s){
+    const m = Math.floor(s/60), sec = s % 60;
+    return `${m}:${sec < 10 ? '0' : ''}${sec}`;
+  }
+
+  function startQuiz(){
+    correctCount = 0; wrongCount = 0; missed = []; questionLog = []; timeLeft = QUIZ_SECONDS; locked = false;
+    correctCountEl.textContent = 0;
+    wrongCountEl.textContent = 0;
+    timerEl.textContent = formatTime(timeLeft);
+    timerEl.className = '';
+    showOnly(quizScreen);
+    newQuestion();
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      timerEl.textContent = formatTime(timeLeft);
+      if (timeLeft <= 10) timerEl.className = 'danger';
+      else if (timeLeft <= 30) timerEl.className = 'warn';
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        endQuiz();
+      }
+    }, 1000);
+  }
+
+  function endQuiz(){
+    const total = correctCount + wrongCount;
+    const acc = total > 0 ? Math.round((correctCount/total)*100) : 0;
+    const avgSeconds = total > 0
+      ? Math.round(questionLog.reduce((sum, q) => sum + q.seconds, 0) / total)
+      : 0;
+    const record = {
+      date: new Date().toISOString(),
+      student: selectedStudent,
+      range: `${selectedMin}-${selectedMax}`,
+      correct: correctCount,
+      wrong: wrongCount,
+      total: total,
+      accuracy: acc,
+      avgSeconds: avgSeconds,
+      missed: missed,
+      log: questionLog
+    };
+    saveResult(record);
+    showOnly(doneScreen);
+  }
+
+  function saveResult(record){
+    let results = [];
+    try {
+      results = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch(e) { results = []; }
+    results.unshift(record);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
+  }
+
+  function getResults(){
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch(e) { return []; }
+  }
+
+  document.getElementById('startBtn').onclick = startQuiz;
+  document.getElementById('doneBtn').onclick = () => showOnly(startScreen);
+
+  // ---------- Parent PIN ----------
+  function renderPinDots(){
+    pinDots.innerHTML = '';
+    for (let i = 0; i < 4; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'pin-dot' + (i < enteredPin.length ? ' filled' : '');
+      pinDots.appendChild(dot);
+    }
+  }
+
+  const pinKeys = ['1','2','3','4','5','6','7','8','9','clear','0','enter'];
+  pinKeys.forEach(k => {
+    const div = document.createElement('div');
+    if (k === 'clear') {
+      div.className = 'key clear';
+      div.textContent = '⌫';
+      div.onclick = () => { enteredPin = enteredPin.slice(0,-1); renderPinDots(); pinError.textContent = '\u00A0'; };
+    } else if (k === 'enter') {
+      div.className = 'key enter';
+      div.textContent = '✓';
+      div.onclick = checkPin;
+    } else {
+      div.className = 'key';
+      div.textContent = k;
+      div.onclick = () => {
+        if (enteredPin.length < 4) { enteredPin += k; renderPinDots(); }
+        if (enteredPin.length === 4) checkPin();
+      };
+    }
+    pinKeypad.appendChild(div);
+  });
+
+  async function sha256Hex(str) {
+    const enc = new TextEncoder().encode(str);
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function getSecurityState(){
+    try {
+      return JSON.parse(localStorage.getItem(SECURITY_KEY)) || { failedAttempts: 0, lockoutUntil: 0, lockoutCount: 0 };
+    } catch(e) { return { failedAttempts: 0, lockoutUntil: 0, lockoutCount: 0 }; }
+  }
+
+  function saveSecurityState(state){
+    localStorage.setItem(SECURITY_KEY, JSON.stringify(state));
+  }
+
+  let lockoutTicker = null;
+
+  function isLockedOut(){
+    const state = getSecurityState();
+    return Date.now() < state.lockoutUntil;
+  }
+
+  function startLockoutCountdown(){
+    if (lockoutTicker) clearInterval(lockoutTicker);
+    const pinKeypadEl = document.getElementById('pinKeypad');
+    function tick(){
+      const state = getSecurityState();
+      const remaining = Math.ceil((state.lockoutUntil - Date.now()) / 1000);
+      if (remaining <= 0) {
+        clearInterval(lockoutTicker);
+        document.getElementById('lockoutMsg').textContent = '\u00A0';
+        pinKeypadEl.style.opacity = '1';
+        pinKeypadEl.style.pointerEvents = 'auto';
+      } else {
+        document.getElementById('lockoutMsg').textContent = `Too many attempts. Try again in ${remaining}s`;
+        pinKeypadEl.style.opacity = '0.4';
+        pinKeypadEl.style.pointerEvents = 'none';
+      }
+    }
+    tick();
+    lockoutTicker = setInterval(tick, 1000);
+  }
+
+  async function checkPin(){
+    if (isLockedOut()) { startLockoutCountdown(); enteredPin = ''; renderPinDots(); return; }
+    if (enteredPin.length !== 4) return;
+
+    const hash = await sha256Hex(PIN_SALT + enteredPin);
+    const state = getSecurityState();
+
+    if (hash === PIN_HASH) {
+      saveSecurityState({ failedAttempts: 0, lockoutUntil: 0, lockoutCount: 0 });
+      enteredPin = '';
+      pinError.textContent = '\u00A0';
+      document.getElementById('lockoutMsg').textContent = '\u00A0';
+      openDashboard();
+    } else {
+      state.failedAttempts = (state.failedAttempts || 0) + 1;
+      if (state.failedAttempts >= MAX_ATTEMPTS) {
+        state.lockoutCount = (state.lockoutCount || 0) + 1;
+        const lockoutSeconds = BASE_LOCKOUT_SECONDS * Math.min(state.lockoutCount, 8); // escalates, caps at 8x
+        state.lockoutUntil = Date.now() + lockoutSeconds * 1000;
+        state.failedAttempts = 0;
+        saveSecurityState(state);
+        startLockoutCountdown();
+        pinError.textContent = '\u00A0';
+      } else {
+        saveSecurityState(state);
+        const remaining = MAX_ATTEMPTS - state.failedAttempts;
+        pinError.textContent = `Incorrect PIN — ${remaining} attempt${remaining === 1 ? '' : 's'} left`;
+      }
+      setTimeout(() => { enteredPin = ''; renderPinDots(); }, 500);
+    }
+  }
+
+  document.getElementById('parentLink').onclick = () => {
+    enteredPin = '';
+    renderPinDots();
+    pinError.textContent = '\u00A0';
+    document.getElementById('lockoutMsg').textContent = '\u00A0';
+    showOnly(pinScreen);
+    if (isLockedOut()) startLockoutCountdown();
+    else {
+      const pinKeypadEl = document.getElementById('pinKeypad');
+      pinKeypadEl.style.opacity = '1';
+      pinKeypadEl.style.pointerEvents = 'auto';
+    }
+  };
+  document.getElementById('pinCancel').onclick = () => showOnly(startScreen);
+
+  // ---------- Dashboard ----------
+  let dashFilter = "All";
+
+  function renderFilterTabs(){
+    const filterRow = document.getElementById('filterRow');
+    filterRow.innerHTML = '';
+    ["All", ...students].forEach(name => {
+      const chip = document.createElement('div');
+      chip.className = 'chip' + (name === dashFilter ? ' selected' : '');
+      chip.textContent = name;
+      chip.onclick = () => {
+        dashFilter = name;
+        openDashboard();
+      };
+      filterRow.appendChild(chip);
+    });
+  }
+
+  function openDashboard(){
+    renderFilterTabs();
+    const allResults = getResults();
+    const results = dashFilter === "All" ? allResults : allResults.filter(r => r.student === dashFilter);
+    const dashList = document.getElementById('dashList');
+    dashList.innerHTML = '';
+    if (results.length === 0) {
+      const p = document.createElement('div');
+      p.className = 'no-results';
+      p.textContent = dashFilter === "All" ? 'No quizzes taken yet.' : `No quizzes yet for ${dashFilter}.`;
+      dashList.appendChild(p);
+    } else {
+      results.forEach((r) => {
+        const entry = document.createElement('div');
+        entry.className = 'quiz-entry';
+        const dateObj = new Date(r.date);
+        const dateStr = dateObj.toLocaleDateString(undefined, { month:'short', day:'numeric', year:'numeric' });
+        const timeStr = dateObj.toLocaleTimeString(undefined, { hour:'numeric', minute:'2-digit' });
+        const studentName = r.student || 'Unknown';
+
+        const top = document.createElement('div');
+        top.className = 'quiz-entry-top';
+        const avgTimeStr = (r.avgSeconds !== undefined) ? `${r.avgSeconds}s avg` : '';
+        top.innerHTML = `
+          <div>
+            <div class="quiz-entry-score">${studentName} — ${r.correct} / ${r.total} correct</div>
+            <div class="quiz-entry-date">${dateStr} at ${timeStr} &middot; Tables ${r.range}${avgTimeStr ? ' &middot; ' + avgTimeStr : ''}</div>
+          </div>
+          <div class="quiz-entry-acc">${r.accuracy}%</div>
+        `;
+        const detail = document.createElement('div');
+        detail.className = 'quiz-entry-detail';
+        if (r.log && r.log.length > 0) {
+          r.log.forEach(item => {
+            const mi = document.createElement('div');
+            mi.className = 'missed-item';
+            mi.style.background = item.isCorrect ? '#eafaea' : '#fbeeee';
+            const mark = item.isCorrect ? '✅' : '❌';
+            const ansPart = item.isCorrect ? item.given : `${item.given} <span class="correctAns">(${item.correct})</span>`;
+            mi.innerHTML = `<span>${mark} ${item.q} = ${ansPart}</span><span>${item.seconds}s</span>`;
+            detail.appendChild(mi);
+          });
+        } else if (r.missed && r.missed.length > 0) {
+          // Fallback for older saved results without full per-question log
+          r.missed.forEach(m => {
+            const mi = document.createElement('div');
+            mi.className = 'missed-item';
+            mi.innerHTML = `<span>${m.q} = ${m.given}</span><span class="correctAns">${m.correct}</span>`;
+            detail.appendChild(mi);
+          });
+        } else {
+          detail.innerHTML = '<div style="color:#218c21;font-weight:bold;">Perfect score! 🌟</div>';
+        }
+        top.onclick = () => {
+          detail.style.display = detail.style.display === 'block' ? 'none' : 'block';
+        };
+        entry.appendChild(top);
+        entry.appendChild(detail);
+        dashList.appendChild(entry);
+      });
+    }
+    showOnly(dashboardScreen);
+  }
+
+  document.getElementById('dashClose').onclick = () => showOnly(startScreen);
+  document.getElementById('clearBtn').onclick = () => {
+    if (confirm('Clear all saved quiz results? This cannot be undone.')) {
+      localStorage.removeItem(STORAGE_KEY);
+      openDashboard();
+    }
+  };
+
+  // Physical keyboard support (useful if testing on a Mac)
+  document.addEventListener('keydown', (e) => {
+    if (quizScreen.style.display === 'block') {
+      if (e.key >= '0' && e.key <= '9') { if(!locked && typed.length<3){ typed += e.key; updateDisplay(); } }
+      else if (e.key === 'Backspace') { if(!locked){ typed = typed.slice(0,-1); updateDisplay(); } }
+      else if (e.key === 'Enter') { submitAnswer(); }
+    } else if (pinScreen.style.display === 'block') {
+      if (e.key >= '0' && e.key <= '9') { if (enteredPin.length < 4) { enteredPin += e.key; renderPinDots(); if (enteredPin.length === 4) checkPin(); } }
+      else if (e.key === 'Backspace') { enteredPin = enteredPin.slice(0,-1); renderPinDots(); }
+    }
+  });
+
+  renderPinDots();
+})();
+</script>
+</body>
+</html>
